@@ -68,7 +68,7 @@ def registrar(app, prefixo="/api/vis", produto_padrao=""):
         dados = png.preparar(nome, nicho=nicho, lang=idioma,
                              arquetipo=(arquetipo or None))
         try:
-            conteudo = png.bytes_png(dados, formato=formato, lang=idioma)
+            conteudo = png.bytes_png(dados, formato=formato)
         except Exception as erro:
             raise HTTPException(status_code=500,
                                 detail="falha ao desenhar: %s" % erro)
