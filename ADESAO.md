@@ -36,12 +36,12 @@ r.estornar("PED-2", codigo)                                # reembolsada
 
 ```python
 r.apurar(codigo)
-# {'vendas': 2, 'bruto': 794.0, 'percentual': 0.006,
-#  'devido': 4.76, 'piso': 50.0, 'libera_repasse': False}
+# {'vendas': 2, 'bruto': 794.0, 'percentual': 0.01,
+#  'devido': 7.94, 'piso': 50.0, 'libera_repasse': False}
 ```
 
 Só entra venda **efetivada e não estornada**. Venda pendente, cancelada ou
-reembolsada não gera 0,60%.
+reembolsada não gera 1%.
 
 ## O que este módulo NÃO faz
 
