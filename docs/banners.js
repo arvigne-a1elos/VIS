@@ -21,7 +21,7 @@
   var LISTA = [];
 
   var CSS = ".a1-zona{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;"
-    + "max-width:1000px;margin:26px auto;padding:0 16px}"
+    + "max-width:940px;margin:38px auto;padding:0 24px}"
     + ".a1-banner{flex:1 1 340px;max-width:560px;min-height:90px;border-radius:10px;"
     + "overflow:hidden;background:#111;display:flex;align-items:center;justify-content:center;"
     + "border:1px solid #1f1f1f}"
