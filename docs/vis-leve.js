@@ -504,7 +504,7 @@
     var lang = idioma();
     /* antes de desenhar em japonês/chinês, confirma que há glifo.
        Sem isso o criativo sai coberto de quadradinhos. */
-    if (!temGlifo(lang)) {
+    if (!temGlifo(lang) && fontesTentadas[lang] !== "falhou") {
       garantirFonte(lang, function () { rerender(); });
       if (fontesTentadas[lang] !== "ok") {
         return el("div", { cls: "vl-painel" }, [
@@ -512,6 +512,8 @@
         ]);
       }
     }
+    /* fonte falhou (sem rede, arquivo ausente): desenhar assim mesmo.
+       Melhor um criativo imperfeito do que um painel parado no aviso. */
     var diz = pacote(prod, lang, estado.arquetipo);
     var dados = {
       titulo: diz.titulo,
