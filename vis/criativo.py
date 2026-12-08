@@ -48,16 +48,31 @@ PALETAS = {
     "padrao":     {"fundo": "#0E1B2C", "destaque": "#C9A94E", "texto": "#FFFFFF"},
 }
 
+AQUI_FONTES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts")
+
 _CANDIDATOS_FONTE = (
+    AQUI_FONTES,                              # vem no pacote
     os.path.join(AQUI, "..", "disco", "fonts"),
     "disco/fonts", "static/fonts", "fonts",
     "/usr/share/fonts/truetype/dejavu",
 )
 
+# Fonte por idioma. DejaVu NÃO tem glifo CJK: japonês e chinês saíam em
+# quadrados (medido na imagem de teste). Cada um tem a sua.
+_FONTE_CJK = {"ja": "NotoSansJP-Bold.ttf", "zh": "NotoSansSC-Bold.ttf"}
 
-def _fonte(tamanho, negrito=True):
-    """TTF de verdade. Sem ele o texto sai pequeno e ilegível."""
-    arquivo = "DejaVuSans-Bold.ttf" if negrito else "DejaVuSans.ttf"
+
+# idem disco.fontes: hebraico e árabe NÃO podem usar Noto isolado (sem
+# glifos latinos, o nome do produto sai em branco). DejaVu cobre os dois.
+_IDIOMAS_RTL = {"ar", "he"}
+
+
+def _fonte(tamanho, negrito=True, lang="pt"):
+    """TTF de verdade, por idioma. Sem ele o texto sai quadrado (CJK)."""
+    if lang in _FONTE_CJK:
+        arquivo = _FONTE_CJK[lang]      # CJK: só a própria fonte tem os glifos
+    else:
+        arquivo = "DejaVuSans-Bold.ttf" if negrito else "DejaVuSans.ttf"
     for base in _CANDIDATOS_FONTE:
         caminho = os.path.join(base, arquivo)
         if os.path.exists(caminho):
@@ -82,25 +97,26 @@ def _quebrar(texto, fonte, largura_max):
     return linhas or [""]
 
 
-def _ajustar(texto, largura_max, altura_max, tam_inicial, tam_minimo=18):
+def _ajustar(texto, largura_max, altura_max, tam_inicial, tam_minimo=18, lang="pt"):
     """Maior tamanho de fonte que cabe na caixa."""
     tam = tam_inicial
     while tam > tam_minimo:
-        f = _fonte(tam)
+        f = _fonte(tam, lang=lang)
         linhas = _quebrar(texto, f, largura_max)
         altura = len(linhas) * (tam * 1.25)
         if altura <= altura_max:
             return f, linhas, tam
         tam -= 4
-    f = _fonte(tam_minimo)
+    f = _fonte(tam_minimo, lang=lang)
     return f, _quebrar(texto, f, largura_max), tam_minimo
 
 
-def gerar(dados, formato="pin", saida="criativo.png"):
+def gerar(dados, formato="pin", saida="criativo.png", lang="pt"):
     """Desenha o criativo e devolve o caminho.
 
     dados: {"titulo", "subtitulo", "cta", "arquetipo", "selo" (opcional)}
     """
+    lang = (lang or dados.get("lang") or "pt").lower().split("-")[0]
     largura, altura = FORMATOS.get(formato, FORMATOS["pin"])
     arquetipo = (dados.get("arquetipo") or "padrao").lower()
     p = PALETAS.get(arquetipo, PALETAS["padrao"])
@@ -119,7 +135,7 @@ def gerar(dados, formato="pin", saida="criativo.png"):
     # selo opcional (ex.: "OFERTA", "-30% HOJE")
     selo = (dados.get("selo") or "").strip()
     if selo:
-        f_selo = _fonte(int(altura * 0.032))
+        f_selo = _fonte(int(altura * 0.032), lang=lang)
         tw = f_selo.getlength(selo)
         ph = int(altura * 0.055)
         d.rounded_rectangle([margem, y, margem + tw + 40, y + ph], radius=8,
@@ -131,7 +147,7 @@ def gerar(dados, formato="pin", saida="criativo.png"):
     # título: ocupa o miolo
     f_tit, linhas_tit, tam_tit = _ajustar(
         dados.get("titulo", ""), util, int(altura * 0.34),
-        tam_inicial=int(altura * 0.085))
+        tam_inicial=int(altura * 0.085), lang=lang)
     for linha in linhas_tit:
         d.text((largura // 2, y), linha, font=f_tit, fill=p["texto"],
                anchor="ma")
@@ -141,7 +157,7 @@ def gerar(dados, formato="pin", saida="criativo.png"):
     sub = (dados.get("subtitulo") or "").strip()
     if sub:
         y += int(altura * 0.03)
-        f_sub = _fonte(int(altura * 0.028), negrito=False)
+        f_sub = _fonte(int(altura * 0.028), negrito=False, lang=lang)
         for linha in _quebrar(sub, f_sub, util):
             d.text((largura // 2, y), linha, font=f_sub,
                    fill="#D8DDE3", anchor="ma")
@@ -150,7 +166,7 @@ def gerar(dados, formato="pin", saida="criativo.png"):
     # CTA: botão sólido, sempre no terço inferior
     cta = (dados.get("cta") or "").strip()
     if cta:
-        f_cta = _fonte(int(altura * 0.034))
+        f_cta = _fonte(int(altura * 0.034), lang=lang)
         tw = f_cta.getlength(cta)
         bw, bh = tw + int(largura * 0.16), int(altura * 0.075)
         bx = (largura - bw) // 2
@@ -161,7 +177,7 @@ def gerar(dados, formato="pin", saida="criativo.png"):
                fill=p["fundo"], anchor="mm")
 
     # rodapé discreto
-    f_pe = _fonte(int(altura * 0.018), negrito=False)
+    f_pe = _fonte(int(altura * 0.018), negrito=False, lang=lang)
     d.text((largura // 2, altura - int(altura * 0.035)),
            dados.get("rodape", ""), font=f_pe, fill="#8A94A0", anchor="mm")
 
