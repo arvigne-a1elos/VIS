@@ -42,8 +42,11 @@ gerada, por mês de uso nem por usuário.
 
 ## 4. Da remuneração sobre venda efetivada
 
-4.1. A LICENCIANTE recebe **0,60% (sessenta centésimos por cento)** sobre
-o **valor bruto de cada venda efetivada** por meio de link gerado pelo VIS.
+4.1. A LICENCIANTE recebe **1% (um por cento)** sobre o **valor bruto de
+cada venda efetivada** por meio de link gerado pelo VIS.
+
+4.1.1. Incide sobre o **valor da venda**, não sobre a comissão do ADERENTE.
+Numa venda de R$ 500,00, a remuneração é de R$ 5,00.
 
 4.2. **Venda efetivada** é a venda em que houve: (a) pagamento aprovado,
 (b) produto entregue ao comprador e (c) prazo de reembolso encerrado sem
@@ -79,7 +82,7 @@ rastreamento), que liga a venda ao ADERENTE.
 identificador.
 
 5.3. Se o ADERENTE remover o identificador, a venda deixa de ser
-rastreável. Nesse caso: (a) deixam de ser devidos os 0,60%; e (b) a
+rastreável. Nesse caso: (a) deixam de ser devidos os 1%; e (b) a
 LICENCIANTE pode suspender o uso do VIS. ⚠️
 
 5.4. O ADERENTE informa os valores de venda até o **dia 5 de cada mês**,
@@ -220,7 +223,7 @@ _Este resumo não substitui o contrato; serve para a pessoa entender o que
 está aceitando._
 
 - Você usa o VIS **de graça**, para sempre, quantas vezes quiser.
-- Você só paga algo se **vender**. São **0,60% do valor da venda**.
+- Você só paga algo se **vender**. São **1% do valor da venda** — R$ 5 numa venda de R$ 500.
 - Venda cancelada, reembolsada ou estornada: **não paga nada**.
 - Você **não pode** tirar a marca de rastreamento do link.
 - Você **não pode** prometer o que o produto não entrega, nem esconder que
@@ -244,5 +247,5 @@ está aceitando._
 | ⚠️ 11.3 | LGPD: confirmar base legal e prazo de guarda fiscal. |
 | ⚠️ 12.2 | Assinatura eletrônica: verificar se a MP 2.200-2 basta ou se precisa de plataforma certificada. |
 | ⚠️ 13.1 | Foro: definir cidade e verificar se é válido para adesão de consumo. |
-| — | **Tributação**: 0,60% é receita. Verificar ISS ou outro imposto conforme a natureza. |
+| — | **Tributação**: 1% é receita. Verificar ISS ou outro imposto conforme a natureza. |
 | — | **Adesão de consumo**: se o ADERENTE for consumidor (pessoa física), o CDC pode se aplicar e limitar cláusulas. |
