@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""vis.rastreio — identificador de origem e registro dos 0,60%.
+"""vis.rastreio — identificador de origem e registro do 1%.
 
 O contrato só vale se a venda for rastreável. Este módulo é a parte técnica
 disso: põe um identificador no link, guarda o aceite e apura quanto é
@@ -28,7 +28,10 @@ import re
 import sqlite3
 from datetime import datetime, timezone
 
-PERCENTUAL = 0.006           # 0,60% — cláusula 4.1
+PERCENTUAL = 0.01            # 1% do VALOR DA VENDA — cláusula 4.1
+# Foi 0,60% por um engano meu ao ler a mensagem do Antonio. Ele corrigiu:
+# 1% do valor da venda. "O barato ninguém sente" — R$ 5 numa venda de R$ 500.
+# Incide sobre o valor BRUTO da venda, não sobre a comissão do afiliado.
 PISO_REPASSE = 50.00         # cláusula 4.7
 VERSAO_CONTRATO = "1.0"
 PARAMETRO = "vis"            # o parâmetro que vai no link
@@ -153,7 +156,7 @@ class Rastreio:
             "SELECT valor_bruto FROM vendas WHERE aderente = ? "
             "AND efetivada = 1 AND estornada = 0", (codigo,)).fetchall()
         bruto = round(sum(l["valor_bruto"] for l in linhas), 2)
-        devido = round(bruto * PERCENTUAL, 2)
+        devido = round(bruto * PERCENTUAL, 2)   # 1% do bruto
         return {
             "aderente": codigo,
             "vendas": len(linhas),
