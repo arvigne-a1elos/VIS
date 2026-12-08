@@ -161,7 +161,7 @@ def main():
           % (pr["dias_necessarios"], pr["publicacoes_necessarias"]))
     print("  vendas estimadas  : %.1f | ganho afiliado R$ %.2f"
           % (pr["vendas_estimadas"], pr["ganho_do_afiliado"]))
-    print("  0,60%% ao VIS       : R$ %.2f" % pr["devido_ao_vis"])
+    print("  1%% ao VIS          : R$ %.2f" % pr["devido_ao_vis"])
 
 
 if __name__ == "__main__":
