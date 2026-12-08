@@ -54,6 +54,45 @@ está pronto. Não se cria produto para começar.
 próprias: **oferta, prova, urgência, benefício, autoridade**. Cinco
 variações testáveis por produto, não uma aposta única.
 
+
+## Idiomas (14)
+
+O VIS gera criativo e texto em 14 idiomas — o mesmo conjunto do
+global-numerology: pt, en, es, it, fr, de, ja, zh, ru, he, ar, id, tr, vi.
+
+```bash
+python vis.py --nicho fitness --produto "Curso X" --lang ja --saida ./meu-vis
+```
+
+O texto **não é tradução automática**: cada idioma tem os 5 arquétipos
+escritos, porque CTA traduzido erra o tom e é justamente o CTA que converte.
+
+## Canais (15)
+
+O pacote entrega texto no limite de cada canal, para publicar pelo
+navegador sem API: Pinterest, Instagram, YouTube, TikTok, Facebook,
+LinkedIn, X, Threads, Reddit, Quora, Tumblr, Blogger, Telegram, WhatsApp
+e VK. Todos com conta gratuita.
+
+## O modelo de 1% — agora 0,60%
+
+O uso do VIS é **gratuito**. A única remuneração é **0,60% sobre venda
+efetivada** (paga, entregue, passado o prazo de reembolso). Venda
+cancelada, reembolsada ou estornada não gera nada.
+
+O contrato completo está em `CONTRATO-VIS.md`, e o registro técnico em
+`vis/rastreio.py` + `ADESAO.md`.
+
+> **O contrato precisa de revisão de advogado antes de ir ao ar.** Os
+> pontos estão marcados com ⚠️ e listados no Anexo B.
+
+## Alcance sem ilusão
+
+`vis/alcance.py` responde "quantas publicações para X cliques", com as
+premissas à vista. Para 1.000 cliques, 4 canais, 1 post por canal por dia,
+com CTR de 0,5%: **540 dias e 2.162 publicações**. No cenário otimista,
+135 dias. É aritmética com premissa declarada, não promessa.
+
 ## Por que não publica sozinho
 
 Publicar automaticamente em Pinterest, Instagram e YouTube exige **app
