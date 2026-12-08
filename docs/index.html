@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIS — A1ELOS</title>
+<meta name="description" content="Imagens que encontram quem já quer comprar. Propulsor gratuito para começar a vender hoje, sem gastar nada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold:#C9A94E; --gold-dark:#A8862F; --dark:#0a0a0a;
+    --card:#111111; --line:#1f1f1f; --gray:#a0a0a0; --white:#fff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--dark); color:var(--white);
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:940px;margin:0 auto;padding:0 24px}
+  header{
+    border-bottom:1px solid var(--line); padding:22px 0;
+    position:sticky; top:0; background:rgba(10,10,10,.92);
+    backdrop-filter:blur(10px); z-index:10;
+  }
+  .marca{display:flex;align-items:center;gap:12px;font-weight:800;
+          letter-spacing:.14em;font-size:.82rem;color:var(--gold)}
+  .marca .pts{width:9px;height:9px;background:var(--gold);
+               border-radius:50%;box-shadow:0 0 12px var(--gold)}
+  .hero{padding:88px 0 64px;border-bottom:1px solid var(--line)}
+  .eyebrow{color:var(--gold);font-size:.74rem;font-weight:700;
+            letter-spacing:.22em;text-transform:uppercase;margin-bottom:18px}
+  h1{
+    font-family:'Playfair Display',Georgia,'Times New Roman',serif;
+    font-size:clamp(2.1rem,6vw,3.6rem); line-height:1.1;
+    font-weight:700; margin-bottom:22px;
+  }
+  .lead{font-size:clamp(1rem,2.6vw,1.18rem);color:var(--gray);
+         max-width:62ch;margin-bottom:32px}
+  .selo{display:inline-flex;align-items:center;gap:8px;
+         border:1px solid rgba(201,169,78,.35);color:var(--gold);
+         padding:7px 15px;border-radius:999px;font-size:.76rem;
+         font-weight:600;letter-spacing:.06em;margin-bottom:26px}
+  .acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+  .btn{
+    display:inline-block;text-decoration:none;font-weight:700;
+    padding:14px 28px;border-radius:8px;font-size:.93rem;
+    transition:transform .18s ease,box-shadow .18s ease;
+  }
+  .btn-ouro{background:linear-gradient(135deg,var(--gold),var(--gold-dark));
+             color:#0a0a0a}
+  .btn-ouro:hover{transform:translateY(-2px);
+                   box-shadow:0 8px 26px rgba(201,169,78,.28)}
+  .btn-vazio{border:1px solid var(--line);color:var(--white)}
+  .btn-vazio:hover{border-color:var(--gold);color:var(--gold)}
+  section{padding:56px 0;border-bottom:1px solid var(--line)}
+  h2{font-family:'Playfair Display',Georgia,serif;font-size:1.55rem;
+      font-weight:600;margin-bottom:26px;color:var(--white)}
+  .grade{display:grid;gap:16px;
+          grid-template-columns:repeat(auto-fit,minmax(232px,1fr))}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:22px;transition:border-color .25s ease,transform .25s ease;
+  }
+  .card:hover{border-color:rgba(201,169,78,.4);transform:translateY(-2px)}
+  .card h3{font-size:.95rem;font-weight:700;margin-bottom:8px;
+            color:var(--white);display:flex;align-items:center;gap:8px}
+  .card h3::before{content:'';width:3px;height:14px;border-radius:2px;
+                    background:var(--gold);flex:0 0 auto}
+  .card p{font-size:.88rem;color:var(--gray)}
+  ul.lista{list-style:none;display:grid;gap:11px;max-width:70ch}
+  ul.lista li{position:relative;padding-left:24px;font-size:.94rem;color:var(--gray)}
+  ul.lista li::before{content:'';position:absolute;left:0;top:.6em;
+    width:7px;height:7px;border-radius:50%;background:var(--gold)}
+  footer{padding:38px 0 54px;color:var(--gray);font-size:.8rem}
+  footer strong{color:var(--gold)}
+  .aviso{margin-top:14px;font-size:.76rem;color:#6b6b6b}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="marca">
+  <span class="pts"></span> A1ELOS
+</div></div></header>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <div class="eyebrow">Venda por Imagem Seletiva</div>
+      <div class="selo">Gratuito · sem API paga · roda offline</div>
+      <h1>VIS</h1>
+      <p class="lead">Imagens que encontram quem já quer comprar. Propulsor gratuito para começar a vender hoje, sem gastar nada.</p>
+      <div class="acoes"><a class="btn-ouro" href="https://github.com/arvigne-a1elos/VIS">Ver o repositório</a></div>
+    </div>
+  </div>
+
+  <div class="wrap"><section>
+    <h2>O que é</h2>
+    <p class="lead" style="margin-bottom:0">O VIS entrega, em minutos e sem custo, tudo que uma pessoa precisa para começar a vender o produto de outra: o criativo, a página, o texto para cada canal e um plano de 30 dias. Não é plataforma — é o empurrão de largada.</p>
+  </section></div>
+
+  <div class="wrap"><section>
+    <h2>Para quem serve</h2>
+    <ul class="lista"><li>Quem quer começar a vender como afiliado e não tem verba para anúncio</li><li>Quem já vende mas não sabe o que publicar nem onde</li><li>Negócios pequenos que precisam aparecer sem custo de mídia</li><li>Quem vai aplicar o método em outro país e precisa do material no idioma local</li></ul>
+  </section></div>
+
+  <div class="wrap"><section>
+    <h2>O que já existe</h2>
+    <div class="grade"><div class="card"><h3>14 idiomas</h3><p>Criativo e texto em português, inglês, espanhol, italiano, francês, alemão, japonês, chinês, russo, hebraico, árabe, indonésio, turco e vietnamita.</p></div><div class="card"><h3>15 canais</h3><p>Pinterest, Instagram, YouTube, TikTok, Facebook, LinkedIn, X, Threads, Reddit, Quora, Tumblr, Blogger, Telegram, WhatsApp e VK.</p></div><div class="card"><h3>5 arquétipos</h3><p>Oferta, prova, urgência, benefício e autoridade — cinco variações testáveis por produto.</p></div><div class="card"><h3>Página ponte</h3><p>HTML autossuficiente, que abre de qualquer lugar. Publicável no GitHub Pages sem custo.</p></div><div class="card"><h3>Plano de 30 dias</h3><p>Calculado a partir do que a pessoa tem, com a entrega de cada dia.</p></div><div class="card"><h3>Contrato 0,60%</h3><p>Uso gratuito. A remuneração só existe sobre venda efetivada — paga, entregue e passado o reembolso.</p></div></div>
+  </section></div>
+
+  <div class="wrap"><section>
+    <h2>Situação</h2>
+    <ul class="lista"><li>Ferramenta funcionando: gera o pacote completo e roda do clone</li><li>14 idiomas e 15 canais implementados e testados</li><li>Contrato de adesão redigido — pendente de revisão por advogado</li><li>Ainda não publica sozinho: entrega o pacote pronto, o ato de postar é humano</li></ul>
+  </section></div>
+</main>
+
+<footer><div class="wrap">
+  <strong>A1ELOS</strong> · VIS · 2026
+  <div class="aviso">Página de apresentação. O código, o contrato e os estudos estão no repositório.</div>
+</div></footer>
+</body>
+</html>
