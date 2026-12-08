@@ -77,17 +77,25 @@ def construir(nicho, produto, link, saida, marca="", lang="pt"):
     # 1) os 5 criativos, um por arquétipo
     gerados = []
     for arquetipo in pacote.ARQUETIPOS:
-        dados = dict(pac["criativo"])
-        dados["arquetipo"] = arquetipo
-        p = pacote.MODELOS[arquetipo]
-        dados["titulo"] = p["titulo"].format(p=produto, n=nicho)
-        dados["subtitulo"] = p["descricao"].format(p=produto, n=nicho).split(".")[0] + "."
-        dados["cta"] = p["cta"]
-        dados["selo"] = p["selo"]
+        from vis import textos as _textos
+        m = _textos.montar(arquetipo, produto, nicho, lang)
+        # O subtítulo NÃO repete o nome do produto: ele já está no título.
+        # Antes, o criativo mostrava o produto no título E no subtítulo.
+        frase = m["descricao"].split(".")[0]
+        if produto and produto in frase:
+            frase = frase.replace(produto, "").strip(" -—,:;、。：・")
+        dados = {
+            "titulo": m["titulo"],
+            "subtitulo": (frase + ".") if frase else "",
+            "cta": m["cta"],
+            "selo": m["selo"],
+            "arquetipo": arquetipo,
+            "rodape": marca,
+        }
         # pin (Pinterest) e quadrado (Instagram) para o arquétipo principal
         arquivo = os.path.join(pasta_cri, "%02d-%s.png" % (
             pacote.ARQUETIPOS.index(arquetipo) + 1, arquetipo))
-        criativo.gerar(dados, formato="pin", saida=arquivo)
+        criativo.gerar(dados, formato="pin", saida=arquivo, lang=lang)
         gerados.append(arquivo)
 
     # 2) a ponte, com o criativo principal
@@ -132,7 +140,10 @@ def main():
     ap.add_argument("--link", default="")
     ap.add_argument("--saida", default="vis-saida")
     ap.add_argument("--marca", default="")
-    ap.add_argument("--lang", default="pt")
+    ap.add_argument("--lang", default="pt",
+                    choices=["pt","en","es","it","fr","de","ja","zh","ru",
+                             "he","ar","id","tr","vi"],
+                    help="idioma do criativo e do texto")
     a = ap.parse_args()
 
     r = construir(a.nicho, a.produto, a.link, a.saida, marca=a.marca, lang=a.lang)
@@ -141,6 +152,16 @@ def main():
     print("  ponte    :", r["ponte"])
     print("  pacote   :", r["pacote"])
     print("  plano    :", r["plano"])
+
+    from vis.alcance import projetar
+    pr = projetar(cliques_alvo=1000)
+    print()
+    print("ALCANCE (premissas conservadoras):")
+    print("  para 1.000 cliques: %.0f dias, %d publicacoes"
+          % (pr["dias_necessarios"], pr["publicacoes_necessarias"]))
+    print("  vendas estimadas  : %.1f | ganho afiliado R$ %.2f"
+          % (pr["vendas_estimadas"], pr["ganho_do_afiliado"]))
+    print("  0,60%% ao VIS       : R$ %.2f" % pr["devido_ao_vis"])
 
 
 if __name__ == "__main__":
