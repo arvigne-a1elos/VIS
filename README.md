@@ -74,11 +74,14 @@ navegador sem API: Pinterest, Instagram, YouTube, TikTok, Facebook,
 LinkedIn, X, Threads, Reddit, Quora, Tumblr, Blogger, Telegram, WhatsApp
 e VK. Todos com conta gratuita.
 
-## O modelo de 1% — agora 0,60%
+## O modelo: 1% sobre a venda
 
-O uso do VIS é **gratuito**. A única remuneração é **0,60% sobre venda
-efetivada** (paga, entregue, passado o prazo de reembolso). Venda
-cancelada, reembolsada ou estornada não gera nada.
+O uso do VIS é **gratuito**. A única remuneração é **1% do valor da venda
+efetivada** (paga, entregue, passado o prazo de reembolso). Uma venda de
+R$ 500 gera R$ 5. Venda cancelada, reembolsada ou estornada não gera nada.
+
+IncidE sobre o **valor da venda**, não sobre a comissão do afiliado: o
+afiliado recebe a comissão dele inteira, e o 1% é do negócio.
 
 O contrato completo está em `CONTRATO-VIS.md`, e o registro técnico em
 `vis/rastreio.py` + `ADESAO.md`.
