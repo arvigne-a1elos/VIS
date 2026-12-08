@@ -75,7 +75,7 @@ def projetar(cliques_alvo=1000, canais=None, posts_por_canal_dia=1,
     vendas = cliques_alvo * conversao
     receita_bruta = vendas * ticket
     comissao_afiliado = receita_bruta * comissao
-    devido_vis = receita_bruta * 0.006          # cláusula 4.1
+    devido_vis = receita_bruta * 0.01           # 1% do valor da venda — cláusula 4.1
 
     return {
         "premissas": {
