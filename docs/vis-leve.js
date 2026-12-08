@@ -87,7 +87,12 @@
      a língua do texto em volta. */
   function idioma() {
     if (CFG.lang) return String(CFG.lang).toLowerCase().split("-")[0];
-    var dicas = [document.documentElement.lang, (navigator.language || ""), "pt"];
+    /* o site pode guardar a escolha do visitante (o Global Numerology
+       guarda em localStorage.lang) — essa é a voz mais alta, porque é
+       o idioma em que a página em volta está escrita */
+    var guardado = "";
+    try { guardado = localStorage.getItem("lang") || ""; } catch (e) {}
+    var dicas = [guardado, document.documentElement.lang, (navigator.language || ""), "pt"];
     for (var i = 0; i < dicas.length; i++) {
       var l = String(dicas[i] || "").toLowerCase().split("-")[0];
       if (l && DADOS && DADOS.ui && DADOS.ui[l]) return l;
@@ -666,6 +671,23 @@
       else document.body.appendChild(raiz);
     }
     rerender();
+    vigiarIdioma();
+  }
+
+  /* O visitante troca de idioma no site e o painel tem de acompanhar.
+     Não há evento confiável entre o site e este arquivo, então olhamos a
+     preferência guardada — barato, e nunca redesenha à toa. */
+  var ultimoIdioma = null;
+  function vigiarIdioma() {
+    if (ultimoIdioma === null) ultimoIdioma = idioma();
+    setInterval(function () {
+      var agora = idioma();
+      if (agora === ultimoIdioma) return;
+      ultimoIdioma = agora;
+      if (raiz) raiz.setAttribute("dir", (agora === "ar" || agora === "he") ? "rtl" : "ltr");
+      aplicarFonteNoTexto(agora);
+      rerender();
+    }, 1200);
   }
 
   /* ---------- carga dos dados ---------- */
