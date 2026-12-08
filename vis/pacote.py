@@ -11,15 +11,55 @@ texto no limite de cada canal, formato de imagem certo, horário e link.
 """
 from __future__ import annotations
 
-# Limites reais de cada canal (verificados na documentação pública).
+# Limites reais de cada canal (documentação pública).
 # Passar do limite faz o canal CORTAR o texto silenciosamente.
+# "conta" = o que é preciso para publicar pelo NAVEGADOR, sem API.
 LIMITES = {
-    "pinterest": {"titulo": 100, "descricao": 500, "formato": "pin",
-                  "melhor_horario": "08h-10h"},
-    "instagram": {"titulo": 125, "descricao": 2200, "formato": "quadrado",
-                  "melhor_horario": "18h-21h"},
-    "youtube":   {"titulo": 100, "descricao": 5000, "formato": "banner",
-                  "melhor_horario": "12h-14h"},
+    "pinterest":  {"titulo": 100,  "descricao": 500,   "formato": "pin",
+                   "melhor_horario": "08h-10h", "conta": "gratuita",
+                   "obs": "melhor canal para imagem; tem busca"},
+    "instagram":  {"titulo": 125,  "descricao": 2200,  "formato": "quadrado",
+                   "melhor_horario": "18h-21h", "conta": "gratuita",
+                   "obs": "carrossel e stories"},
+    "youtube":    {"titulo": 100,  "descricao": 5000,  "formato": "banner",
+                   "melhor_horario": "12h-14h", "conta": "gratuita",
+                   "obs": "Shorts; busca forte"},
+    "tiktok":     {"titulo": 100,  "descricao": 2200,  "formato": "quadrado",
+                   "melhor_horario": "19h-22h", "conta": "gratuita",
+                   "obs": "video vertical"},
+    "facebook":   {"titulo": 120,  "descricao": 2000,  "formato": "banner",
+                   "melhor_horario": "09h-11h", "conta": "gratuita",
+                   "obs": "grupos do nicho; respeitar regras"},
+    "linkedin":   {"titulo": 150,  "descricao": 3000,  "formato": "banner",
+                   "melhor_horario": "08h-10h", "conta": "gratuita",
+                   "obs": "B2B, servico e consultoria"},
+    "x":          {"titulo": 100,  "descricao": 280,   "formato": "banner",
+                   "melhor_horario": "12h-15h", "conta": "gratuita",
+                   "obs": "texto curto, alcance rapido"},
+    "threads":    {"titulo": 100,  "descricao": 500,   "formato": "quadrado",
+                   "melhor_horario": "18h-21h", "conta": "gratuita",
+                   "obs": "ligado ao Instagram"},
+    "reddit":     {"titulo": 300,  "descricao": 1000,  "formato": "banner",
+                   "melhor_horario": "10h-13h", "conta": "gratuita",
+                   "obs": "exige participacao real, sem spam"},
+    "quora":      {"titulo": 300,  "descricao": 1500,  "formato": "banner",
+                   "melhor_horario": "09h-12h", "conta": "gratuita",
+                   "obs": "pergunta e resposta"},
+    "tumblr":     {"titulo": 200,  "descricao": 1000,  "formato": "pin",
+                   "melhor_horario": "20h-23h", "conta": "gratuita",
+                   "obs": "reblog, alcance barato"},
+    "blogger":    {"titulo": 150,  "descricao": 8000,  "formato": "banner",
+                   "melhor_horario": "08h-10h", "conta": "gratuita",
+                   "obs": "indexa no Google"},
+    "telegram":   {"titulo": 100,  "descricao": 1024,  "formato": "banner",
+                   "melhor_horario": "19h-21h", "conta": "gratuita",
+                   "obs": "canais de nicho"},
+    "whatsapp":   {"titulo": 100,  "descricao": 700,   "formato": "quadrado",
+                   "melhor_horario": "12h-14h", "conta": "gratuita",
+                   "obs": "status e canais"},
+    "vk":         {"titulo": 120,  "descricao": 2000,  "formato": "banner",
+                   "melhor_horario": "18h-21h", "conta": "gratuita",
+                   "obs": "Rússia e CEI"},
 }
 
 # Arquétipo por nicho: qual gatilho costuma funcionar primeiro.
@@ -39,47 +79,9 @@ ARQUETIPO_POR_NICHO = {
     "padrao": "oferta",
 }
 
-ARQUETIPOS = ["oferta", "prova", "urgencia", "beneficio", "autoridade"]
+from . import textos
 
-# Modelos de texto por arquétipo. {p} = produto, {n} = nicho.
-MODELOS = {
-    "oferta": {
-        "titulo": "Desconto em {p} — oferta de hoje",
-        "descricao": "{p} com condição especial. Compare antes de decidir: "
-                     "a página oficial mostra preço, garantia e prazo. "
-                     "Oferta por tempo limitado.",
-        "cta": "Ver oferta",
-        "selo": "OFERTA",
-    },
-    "prova": {
-        "titulo": "{p}: quem já usou conta como foi",
-        "descricao": "Avaliações reais de {p}. Veja o que dizem antes de "
-                     "comprar e confira a garantia na página oficial.",
-        "cta": "Ver avaliações",
-        "selo": "PROVA REAL",
-    },
-    "urgencia": {
-        "titulo": "{p}: últimas vagas desta condição",
-        "descricao": "A condição atual de {p} tem prazo. Se o link ainda "
-                     "abrir a oferta, ela existe; se fechar, acabou.",
-        "cta": "Aproveitar agora",
-        "selo": "ÚLTIMAS VAGAS",
-    },
-    "beneficio": {
-        "titulo": "O que {p} resolve — em uma frase",
-        "descricao": "O benefício direto de {p}, sem rodeio. Confira se "
-                     "serve ao seu caso na página oficial antes de comprar.",
-        "cta": "Entender o benefício",
-        "selo": "BENEFÍCIO",
-    },
-    "autoridade": {
-        "titulo": "{p}: produto oficial, compra segura",
-        "descricao": "{p} vendido na plataforma oficial, com garantia do "
-                     "produtor. Sem intermediário, sem link duvidoso.",
-        "cta": "Comprar com segurança",
-        "selo": "OFICIAL",
-    },
-}
+ARQUETIPOS = textos.ARQUETIPOS
 
 
 def _cortar(texto, limite):
@@ -103,10 +105,9 @@ def montar(produto, nicho="padrao", lang="pt", arquetipo=None,
     """Devolve o pacote completo, canal por canal."""
     p = (produto or "o produto").strip()
     arq = (arquetipo or arquetipo_para(nicho)).lower()
-    modelo = MODELOS.get(arq, MODELOS["oferta"])
-
-    titulo = modelo["titulo"].format(p=p, n=nicho)
-    descricao = modelo["descricao"].format(p=p, n=nicho)
+    # textos por idioma (14), não tradução automática: CTA erra o tom
+    m = textos.montar(arq, p, nicho, lang)
+    titulo, descricao = m["titulo"], m["descricao"]
     pacote = {
         "produto": p,
         "nicho": nicho,
@@ -124,11 +125,12 @@ def montar(produto, nicho="padrao", lang="pt", arquetipo=None,
             "melhor_horario": limite["melhor_horario"],
             "link": link,
         }
+    pacote["idioma"] = lang
     pacote["criativo"] = {
-        "titulo": titulo,
-        "subtitulo": descricao.split(".")[0] + ".",
-        "cta": modelo["cta"],
-        "selo": modelo["selo"],
+        "titulo": m["titulo"],
+        "subtitulo": m["descricao"].split(".")[0] + ".",
+        "cta": m["cta"],
+        "selo": m["selo"],
         "arquetipo": arq,
         "rodape": marca,
     }
