@@ -19,7 +19,8 @@ só e vale para todos.
 """
 __version__ = "1.0.0"
 
-from . import alcance, pacote, plano, ui          # noqa: F401
+from . import alcance, pacote, plano, ui, declaracao   # noqa: F401
 from .rastreio import Rastreio, PERCENTUAL       # noqa: F401
 
-__all__ = ["pacote", "alcance", "plano", "ui", "Rastreio", "PERCENTUAL"]
+__all__ = ["pacote", "alcance", "plano", "ui", "declaracao",
+           "Rastreio", "PERCENTUAL"]

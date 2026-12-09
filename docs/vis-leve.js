@@ -467,7 +467,15 @@
     + ".vl-nota{font-size:.75rem;color:var(--vl-cinza,#8a8a8a);margin-top:14px;line-height:1.5}"
     + ".vl-ok{color:#3FBF77;font-size:.75rem;margin-left:8px}"
     + ".vl-campo{background:#0a0a0a;color:var(--vl-texto,#e8e8e8);border:1px solid var(--vl-linha,#2a2a2a);border-radius:8px;padding:8px 12px;font-family:inherit;font-size:.86rem;width:110px}"
-    + ".vl-obs{font-size:.75rem;color:var(--vl-cinza,#8a8a8a);margin:0 0 10px;line-height:1.5}";
+    + ".vl-obs{font-size:.75rem;color:var(--vl-cinza,#8a8a8a);margin:0 0 10px;line-height:1.5}"
+    + ".vl-dever{background:rgba(201,169,78,.07);border-left:3px solid var(--vl-ouro,#C9A94E);"
+    + "border-radius:6px;padding:10px 14px;margin:0 0 18px;font-size:.82rem;line-height:1.55}"
+    + ".vl-dever strong{color:var(--vl-ouro,#C9A94E);display:block;margin-bottom:2px}"
+    + ".vl-dever em{display:block;margin-top:4px;color:var(--vl-cinza,#a0a0a0);font-size:.78rem}"
+    + ".vl-susp{border-color:rgba(232,84,63,.4)!important}"
+    + ".vl-susp h3{color:#E8543F!important}"
+    + ".vl-susp .vl-dever{border-left-color:#E8543F;background:rgba(232,84,63,.08)}"
+    + ".vl-susp .vl-dever strong{color:#E8543F}";
 
   var estado = {
     aba: "criativo",
@@ -630,9 +638,47 @@
     }
   }
 
+  /* ---------- suspensão ----------
+     O cadastro do aderente pode estar suspenso (falta de declaração em
+     duas semanas seguidas, ou decisão da A1ELOS). Nesse caso o painel NÃO
+     gera nada — mostra o motivo e como regularizar. É a alavanca real do
+     contrato: não se cobra, deixa-se de entregar. */
+  function estaSuspenso() {
+    if (CFG.suspenso === true) return true;
+    if (CFG.suspenso && typeof CFG.suspenso === "object") return CFG.suspenso.ativo === true;
+    return false;
+  }
+
+  function motivoSuspensao() {
+    if (CFG.suspenso && typeof CFG.suspenso === "object" && CFG.suspenso.motivo) {
+      return String(CFG.suspenso.motivo);
+    }
+    return "";
+  }
+
+  function montarSuspensao() {
+    var caixa = el("div", { cls: "vl-wrap", dir: (idioma() === "ar" || idioma() === "he") ? "rtl" : "ltr" },
+      [el("div", { cls: "vl-card vl-susp" }, [
+        el("div", { cls: "vl-top" }, [el("span", { cls: "vl-selo", txt: t("susp_titulo") })]),
+        el("h3", { txt: t("susp_titulo") }),
+        el("p", { cls: "vl-sub", txt: t("susp_txt") }),
+        motivoSuspensao() ? el("div", { cls: "vl-dever" }, [el("em", { txt: motivoSuspensao() })]) : null,
+        el("p", { cls: "vl-nota", txt: t("semana_aviso") })
+      ])]);
+    var alvo = CFG.alvo ? document.querySelector(CFG.alvo) : null;
+    if (alvo) alvo.appendChild(caixa);
+    else {
+      var pe = document.querySelector("footer");
+      if (pe && pe.parentNode) pe.parentNode.insertBefore(caixa, pe);
+      else document.body.appendChild(caixa);
+    }
+    return caixa;
+  }
+
   function montarPainel() {
     injetarCSS();
     aplicarFonteNoTexto(idioma());
+    if (estaSuspenso()) { montarSuspensao(); return; }
     var abas = el("div", { cls: "vl-tabs", role: "tablist" });
     [["criativo", t("gerar")], ["canais", t("canais")], ["alcance", t("alcance")]]
       .forEach(function (par) {
@@ -651,10 +697,21 @@
       el("span", { cls: "vl-selo", txt: t("contrato") })
     ]);
 
+    /* A CONSEQUÊNCIA, à vista e antes de usar.
+       Quem usa o VIS recebe material de graça e, em troca, declara as
+       vendas. Não declarar não é detalhe: em duas semanas o painel para
+       sozinho. Esconder isso no contrato não é aviso, é pegadinha. */
+    var avisoSemana = el("div", { cls: "vl-dever" }, [
+      el("strong", { txt: t("semana_titulo") }),
+      el("span", { txt: " " + t("semana_txt") }),
+      el("em", { txt: " " + t("semana_aviso") })
+    ]);
+
     var cartao = el("div", { cls: "vl-card" }, [
       topo,
       el("h3", { txt: t("painel_titulo") }),
       el("p", { cls: "vl-sub", txt: t("painel_sub") }),
+      avisoSemana,
       abas,
       corpo
     ]);

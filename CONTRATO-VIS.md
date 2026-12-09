@@ -85,8 +85,41 @@ identificador.
 rastreável. Nesse caso: (a) deixam de ser devidos os 1%; e (b) a
 LICENCIANTE pode suspender o uso do VIS. ⚠️
 
-5.4. O ADERENTE informa os valores de venda até o **dia 5 de cada mês**,
-por relatório. O repasse acontece até o **dia 20**. ⚠️
+5.4. **Declaração semanal.** O ADERENTE informa os valores de venda de
+cada semana até a **segunda-feira seguinte**, por relatório eletrônico,
+inclusive quando o valor for **zero**. O repasse acontece até o **dia 20**
+do mês seguinte ao fechamento mensal. ⚠️
+
+5.4.1. A declaração de valor zero — **certidão negativa** — é declaração
+formal do ADERENTE de que não houve venda no período. Declarar zero
+sabendo que houve venda sujeita o ADERENTE às consequências da cláusula
+5.6 e, conforme o caso, às sanções legais aplicáveis a declaração falsa,
+sem prejuízo da cobrança do valor devido com os acréscimos da cláusula 5.7.
+
+5.5. **Presunção por silêncio.** O silêncio tem consequência declarada:
+não declarar por **duas semanas consecutivas** presume, para todos os
+efeitos deste contrato, que houve movimentação no valor mínimo adotado
+pela LICENCIANTE para a categoria do produto, e autoriza a suspensão
+automática prevista na cláusula 5.6.
+
+5.6. **Consequência da falta de declaração — suspensão automática.**
+Verificadas duas semanas consecutivas sem declaração, o painel do
+ADERENTE é **suspenso automaticamente**: ele deixa de gerar criativo,
+texto e plano até que a declaração em falta seja regularizada. A
+suspensão é aplicada por sistema, sem necessidade de aviso prévio, e o
+ADERENTE é informado no próprio painel com o motivo e a forma de
+regularização.
+
+5.6.1. A suspensão **não extingue** a dívida: os valores presumidos
+continuam devidos e passam a integrar a apuração do período.
+
+5.6.2. Reincidência após reativação sujeita o ADERENTE à rescisão prevista
+na cláusula 10.3. ⚠️
+
+5.7. **Encargos por atraso.** Valor declarado fora do prazo da cláusula
+5.4, ou apurado por presunção, acresce **multa de 2%** sobre o valor em
+atraso, mais **juros de 1% ao mês**, contados da data em que a declaração
+era devida. ⚠️
 
 ---
 
@@ -225,6 +258,15 @@ está aceitando._
 - Você usa o VIS **de graça**, para sempre, quantas vezes quiser.
 - Você só paga algo se **vender**. São **1% do valor da venda** — R$ 5 numa venda de R$ 500.
 - Venda cancelada, reembolsada ou estornada: **não paga nada**.
+- **Toda semana** você diz quanto vendeu — até segunda-feira. Se não
+  vendeu nada, diz "zero". Isso leva um minuto.
+- **Se você não declarar por duas semanas seguidas**, o painel para
+  sozinho: você deixa de gerar criativo, texto e plano. É automático, não
+  depende de ninguém lembrar. Regularizou, voltou.
+- Enquanto estiver parado, **o valor continua sendo devido** — parar não
+  apaga a conta.
+- Declarar "zero" sabendo que vendeu é **declaração falsa**. Além da
+  dívida com multa e juros, isso pode ter consequência legal.
 - Você **não pode** tirar a marca de rastreamento do link.
 - Você **não pode** prometer o que o produto não entrega, nem esconder que
   é afiliado. Isso protege você e o comprador.
@@ -241,6 +283,10 @@ está aceitando._
 | ⚠️ 1 | Identificação da LICENCIANTE: CNPJ ou pessoa física? Muda a tributação e o foro. |
 | ⚠️ 4.6 | Dedução de estorno em venda já remunerada: precisa caber na prática do repasse. |
 | ⚠️ 4.7 | Piso de repasse e prazo de 12 meses: verificar se não configura retenção indevida. |
+| ⚠️ 5.5 | Presunção por silêncio: verificar se a presunção de valor mínimo é válida em adesão e se exige critério objetivo publicado (valor mínimo por categoria). |
+| ⚠️ 5.6 | Suspensão automática por sistema: confirmar se dispensa aviso prévio e se cabe contraditório posterior. |
+| ⚠️ 5.7 | Multa de 2% e juros de 1% ao mês: confirmar limite legal (CDC art. 52, §1º, se aplicável) e base de cálculo. |
+| ⚠️ 5.4.1 | Certidão negativa falsa: definir se a redação basta para caracterizar a declaração e quais sanções citar explicitamente. |
 | ⚠️ 5.3 | Consequência de remover o rastreador precisa ser proporcional, senão é cláusula abusiva. |
 | ⚠️ 7.3 | Mudança de percentual com 30 dias: verificar se precisa de anuência expressa. |
 | ⚠️ 10.3 | Rescisão: precisa de contraditório mínimo, salvo fraude. |

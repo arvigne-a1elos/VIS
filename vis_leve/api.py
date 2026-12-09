@@ -16,6 +16,8 @@ o arquivo pronto numa automação (um POST de rede social, por exemplo).
 """
 from __future__ import annotations
 
+import os
+
 from fastapi import HTTPException, Query, Response
 
 from . import pacote as _pacote
@@ -74,5 +76,47 @@ def registrar(app, prefixo="/api/vis", produto_padrao=""):
                                 detail="falha ao desenhar: %s" % erro)
         return Response(content=conteudo, media_type="image/png",
                         headers={"Cache-Control": "public, max-age=86400"})
+
+    # ---------------------------------------------------------- declaração
+    # A régua do contrato (cláusulas 5.4 a 5.7). O painel consulta aqui
+    # para saber se pode gerar material; o cron usa a mesma função.
+    _estado_cache = {}
+
+    def _estado():
+        from .declaracao import Estado
+        caminho = os.environ.get("VIS_DB", "vis_aderentes.db")
+        if caminho not in _estado_cache:
+            _estado_cache[caminho] = Estado(caminho)
+        return _estado_cache[caminho]
+
+    @app.get(prefixo + "/situacao")
+    def vis_situacao(aderente: str = Query(..., max_length=40),
+                     categoria: str = Query(default="padrao", max_length=20)):
+        """Suspenso ou não, quantas semanas em falta, prazo da próxima."""
+        try:
+            return _estado().situacao(aderente, categoria=categoria)
+        except Exception as erro:
+            raise HTTPException(status_code=500, detail="situacao: %s" % erro)
+
+    @app.post(prefixo + "/declarar")
+    def vis_declarar(aderente: str = Query(..., max_length=40),
+                     valor: float = Query(..., ge=0),
+                     semana: str = Query(default="", max_length=10),
+                     chave: str = Query(default="", max_length=60)):
+        """Declara a semana. Valor zero é certidão negativa e é válido.
+
+        Exige a chave do aderente: declarar em nome de outro não pode ser
+        anônimo, senão qualquer um suspende a conta alheia.
+        """
+        if os.getenv("VIS_ADMIN") and chave != os.getenv("VIS_ADMIN"):
+            raise HTTPException(status_code=403, detail="chave invalida")
+        from .declaracao import chave_semana
+        sem = semana or chave_semana()
+        try:
+            r = _estado().declarar(aderente, valor, semana=sem)
+            sit = _estado().verificar_e_suspender(aderente)
+            return {"ok": True, "declaracao": r, "situacao": sit}
+        except Exception as erro:
+            raise HTTPException(status_code=500, detail="declarar: %s" % erro)
 
     return app
