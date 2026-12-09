@@ -595,6 +595,133 @@
     return caixa;
   }
 
+  /* ---------- declarar vendas (cláusulas 5.4 a 5.7) ----------
+     A declaração é o preço do VIS gratuito. Aqui ela é feita em dez
+     segundos, toda semana, inclusive para dizer zero — que é a certidão
+     negativa e tem o mesmo valor de prazo da declaração com venda.
+
+     Sem chave de aderente o envio não sai: declarar em nome de outro
+     não pode ser anônimo. A chave é do cadastro, não do visitante. */
+    /* Onde fica a API do VIS.
+     Concatenar BASE + "../api/vis" e torcer deu errado no teste: o
+     caminho com ".." chegou ao servidor sem ser normalizado. Aqui a URL é
+     resolvida pelo próprio navegador, que sabe fazer isso. */
+  function apiVis() {
+    if (CFG.api) return String(CFG.api).replace(/\/?$/, "/");
+    if (/^https?:/.test(BASE)) {
+      var u = new URL(BASE);
+      return u.origin + "/api/vis/";
+    }
+    return new URL("../api/vis/", new URL(BASE, location.href)).pathname;
+  }
+
+  function semanaAtual(d) {
+    var t = d || new Date();
+    var alvo = new Date(Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()));
+    var dia = alvo.getUTCDay() || 7;              /* domingo = 7 */
+    alvo.setUTCDate(alvo.getUTCDate() + 4 - dia);
+    var inicioAno = new Date(Date.UTC(alvo.getUTCFullYear(), 0, 1));
+    var semana = Math.ceil(((alvo - inicioAno) / 86400000 + 1) / 7);
+    return alvo.getUTCFullYear() + "-W" + (semana < 10 ? "0" : "") + semana;
+  }
+
+  function semanaPassada(chave) {
+    var p = chave.split("-W"), ano = parseInt(p[0], 10), sem = parseInt(p[1], 10);
+    if (sem > 1) return ano + "-W" + (sem - 1 < 10 ? "0" : "") + (sem - 1);
+    /* última semana ISO do ano anterior: 28/dez está sempre nela */
+    return semanaAtual(new Date(ano - 1, 11, 28));
+  }
+
+  function abaDeclarar() {
+    var caixa = el("div", { cls: "vl-painel" });
+    var confirmacao = estado._declOk
+      ? el("p", { cls: "vl-ok", txt: t("decl_ok") + " (" + estado._declOk + ")" })
+      : null;
+    var chave = "";
+    try { chave = localStorage.getItem("vis_chave") || CFG.chave || ""; } catch (e) {}
+
+    var semanaSug = semanaPassada(semanaAtual());
+
+    var campoSemana = el("input", { cls: "vl-campo", type: "text",
+      value: semanaSug, style: "width:130px" });
+    var campoValor = el("input", { cls: "vl-campo", type: "number",
+      value: "", min: "0", step: "0.01", placeholder: "0,00" });
+    var aviso = el("span", { cls: "vl-ok" });
+    var erro = el("p", { cls: "vl-meta", style: "color:#E8543F" });
+    var hist = el("div", { cls: "vl-canal" });
+
+    var botao = el("button", { cls: "vl-btn", type: "button", txt: t("decl_enviar") });
+
+    function mostrarHistorico(sit) {
+      hist.innerHTML = "";
+      var lista = (sit && sit.declaradas) || [];
+      hist.appendChild(el("h4", { txt: t("decl_historico") }));
+      if (!lista.length) {
+        hist.appendChild(el("p", { cls: "vl-meta", txt: t("decl_vazio") }));
+      } else {
+        lista.forEach(function (w) {
+          hist.appendChild(el("p", { cls: "vl-meta", txt: w }));
+        });
+      }
+      if (sit && sit.prazo_proxima) {
+        hist.appendChild(el("p", { cls: "vl-meta",
+          txt: t("decl_prazo") + ": " + sit.prazo_proxima }));
+      }
+    }
+
+    botao.onclick = function () {
+      aviso.textContent = "";
+      erro.textContent = "";
+      if (!chave) { erro.textContent = t("decl_chave"); return; }
+      var valor = parseFloat(String(campoValor.value).replace(",", ".")) || 0;
+      var sem = (campoSemana.value || semanaSug).trim();
+      botao.disabled = true;
+      botao.textContent = "…";
+      fetch(apiVis() + "declarar?aderente=" + encodeURIComponent(CFG.aderente || "") +
+            "&valor=" + valor + "&semana=" + encodeURIComponent(sem) +
+            "&chave=" + encodeURIComponent(chave), { method: "POST", mode: "cors" })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (j) {
+          /* guarda a confirmação no estado ANTES de redesenhar: se ela
+             ficasse só no DOM, o rerender() apagaria justo a mensagem
+             que a pessoa precisa ver. */
+          estado._declOk = sem;
+          estado._situacao = j.situacao;
+          campoValor.value = "";
+          mostrarHistorico(j.situacao);
+          if (j.situacao && j.situacao.suspenso === false) {
+            aviso.textContent = t("decl_ok");
+            setTimeout(function () { if (raiz) rerender(); }, 1400);
+          } else {
+            aviso.textContent = t("decl_ok");
+          }
+        })
+        .catch(function () { erro.textContent = t("decl_erro"); })
+        .then(function () { botao.disabled = false; botao.textContent = t("decl_enviar"); });
+    };
+
+    caixa.appendChild(el("div", { cls: "vl-linha" }, [
+      el("span", { txt: t("decl_semana") }), campoSemana,
+      el("span", { txt: t("decl_valor") }), campoValor
+    ]));
+    caixa.appendChild(el("div", { cls: "vl-linha" }, [botao, aviso]));
+    caixa.appendChild(erro);
+    caixa.appendChild(el("p", { cls: "vl-nota", txt: t("decl_zero") }));
+    if (confirmacao) caixa.appendChild(confirmacao);
+    caixa.appendChild(hist);
+
+    /* busca a situação real, se houver aderente configurado */
+    if (CFG.aderente) {
+      fetch(apiVis() + "situacao?aderente=" + encodeURIComponent(CFG.aderente))
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) { if (j) mostrarHistorico(j); })
+        .catch(function () { mostrarHistorico(null); });
+    } else {
+      mostrarHistorico(null);
+    }
+    return caixa;
+  }
+
   function abaAlcance() {
     var campo = el("input", { cls: "vl-campo", type: "number", value: "1000", min: "10", step: "10" });
     var saida = el("p", { cls: "vl-meta" });
@@ -631,6 +758,7 @@
     var prod = estado.produto || document.title || "o produto";
     if (estado.aba === "criativo") corpo.appendChild(abaCriativo(prod));
     else if (estado.aba === "canais") corpo.appendChild(abaCanais(prod));
+    else if (estado.aba === "declarar") corpo.appendChild(abaDeclarar());
     else corpo.appendChild(abaAlcance());
     var abas = raiz.querySelectorAll(".vl-tab");
     for (var i = 0; i < abas.length; i++) {
@@ -680,7 +808,8 @@
     aplicarFonteNoTexto(idioma());
     if (estaSuspenso()) { montarSuspensao(); return; }
     var abas = el("div", { cls: "vl-tabs", role: "tablist" });
-    [["criativo", t("gerar")], ["canais", t("canais")], ["alcance", t("alcance")]]
+    [["criativo", t("gerar")], ["canais", t("canais")], ["alcance", t("alcance")],
+     ["declarar", t("decl_titulo")]]
       .forEach(function (par) {
         var b = el("button", {
           cls: "vl-tab", type: "button", role: "tab", txt: par[1]
