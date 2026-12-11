@@ -116,8 +116,15 @@ def registrar(app, prefixo="/api/vis", produto_padrao=""):
         Exige a chave do aderente: declarar em nome de outro não pode ser
         anônimo, senão qualquer um suspende a conta alheia.
         """
-        if os.getenv("VIS_ADMIN") and chave != os.getenv("VIS_ADMIN"):
-            raise HTTPException(status_code=403, detail="chave invalida")
+        # ANTES: `if os.getenv("VIS_ADMIN") and chave != ...` — com a
+        # variavel AUSENTE (era o estado em producao) a condicao dava False
+        # e a rota ficava ABERTA: qualquer um declarava em nome de outro
+        # aderente. Agora sem segredo configurado a rota FECHA.
+        from .cofre import AcessoNegado, exigir_chave
+        try:
+            exigir_chave(chave)
+        except AcessoNegado as erro:
+            raise HTTPException(status_code=403, detail=str(erro))
         from .declaracao import chave_semana
         sem = semana or chave_semana()
         try:
