@@ -94,6 +94,44 @@ for st in ("pendente", "estornado", "reembolsado"):
     checar(x.devido_centavos(HOJE) == 0, "status %s gerou divida" % st)
 recusa(lambda: Evento("a", "P", 5, status="cancelado"), "status inventado")
 
+# ------------------------------------ prazo de entrega x prazo de reembolso
+# Pagamento numa sexta: 7 dias UTEIS vao parar na terca seguinte (22/12),
+# nao na sexta seguinte (18/12). Trocar um pelo outro encurta o prazo do
+# produtor em 4 dias.
+sexta = Evento("a", "P", 100, "BRL", "2026-12-11", status="pago")
+checar(sexta.data_pagamento.weekday() == 4, "o teste supõe pagamento na sexta")
+checar(sexta.prazo_de_entrega() == date(2026, 12, 22),
+       "7 dias uteis de 11/12 deveriam cair em 22/12, veio %s"
+       % sexta.prazo_de_entrega())
+checar(sexta.atraso_de_entrega(date(2026, 12, 18)) == 0, "atraso antes do prazo")
+checar(sexta.atraso_de_entrega(date(2026, 12, 22)) == 0, "atraso no ultimo dia")
+checar(sexta.atraso_de_entrega(date(2026, 12, 23)) == 1,
+       "atraso de 1 dia util depois do prazo")
+# 23/12 (qua), 24/12 (qui) e 28/12 (seg) = 3 dias uteis vencidos.
+# 25/12 e sexta e conta: o modulo NAO tem calendario de feriado, de
+# proposito — feriado esquecido acusaria atraso que nao houve.
+checar(sexta.atraso_de_entrega(date(2026, 12, 28)) == 4,
+       "de 23/12 a 28/12 sao 4 dias uteis (23,24,25,28), veio %s"
+       % sexta.atraso_de_entrega(date(2026, 12, 28)))
+checar(sexta.atraso_de_entrega(date(2026, 12, 21)) == 0, "segunda, ainda no prazo")
+# com entrega registrada nao ha atraso a medir
+entregue = Evento("a", "P", 100, "BRL", "2026-12-11", status="pago",
+                  data_entrega="2026-12-15")
+checar(entregue.atraso_de_entrega(date(2027, 1, 1)) is None,
+       "venda entregue nao pode ter atraso")
+# sem pagamento nao ha prazo
+checar(Evento("a", "P", 1).prazo_de_entrega() is None,
+       "prazo de entrega sem pagamento")
+
+# os dois prazos sao diferentes de proposito
+from vis_leve.evento import PRAZO_ENTREGA_DIAS_UTEIS, PRAZO_REEMBOLSO_DIAS  # noqa: E402
+checar(PRAZO_ENTREGA_DIAS_UTEIS == 7 and PRAZO_REEMBOLSO_DIAS == 7,
+       "os dois prazos estao em constantes separadas")
+checar(sexta.fim_do_reembolso is None,
+       "reembolso sem entrega nao tem data final")
+checar(reg["prazo_de_entrega"] == "2026-12-10",
+       "prazo de entrega no registro errado: %r" % reg["prazo_de_entrega"])
+
 # ---------------------------------------------------------------- entrada
 recusa(lambda: Evento("a", "P", 5, status="pago"), "pago sem data_pagamento")
 recusa(lambda: Evento("a", "", 10), "id_pedido vazio")

@@ -59,7 +59,21 @@ STATUS_QUE_PODEM_CONTAR = ("pago",)
 MOEDAS = ("BRL", "USD", "EUR", "GBP", "JPY", "CNY", "AED", "ILS", "MXN",
           "CAD", "AUD", "CHF", "INR", "RUB")
 
-# Prazo de reembolso a contar da entrega (cláusula 4.2, alínea c).
+# DOIS PRAZOS DIFERENTES, que é fácil confundir e caro misturar:
+#
+#   PRAZO_ENTREGA_DIAS_UTEIS — SLA do produtor: entregar em até 7 dias
+#     ÚTEIS contados do pagamento. É obrigação de quem vende, não do
+#     aderente, mas o aderente paga o preço da demora: venda sem entrega
+#     não é efetivada e a semana dele fica sem receber.
+#
+#   PRAZO_REEMBOLSO_DIAS — Direito de arrependimento do CDC art. 49:
+#     7 dias CORRIDOS contados da entrega. Só depois disso a venda é
+#     efetivada (cláusula 4.2, alínea c).
+#
+# Contar dias úteis onde a lei conta dias corridos encurta o prazo do
+# consumidor; contar corridos onde o contrato promete úteis cobra do
+# produtor antes da hora. Por isso os dois são constantes separadas.
+PRAZO_ENTREGA_DIAS_UTEIS = 7
 PRAZO_REEMBOLSO_DIAS = 7
 
 
@@ -218,6 +232,46 @@ class Evento:
             return None
         return self.data_entrega + timedelta(days=PRAZO_REEMBOLSO_DIAS)
 
+    def prazo_de_entrega(self):
+        """Data-limite da entrega: 7 dias úteis contados do pagamento.
+
+        Sábado e domingo não contam. Feriado não é considerado: não há
+        calendário de feriados neste módulo, e um feriado esquecido aqui
+        acusaria atraso que não houve. Quem quiser feriado passa o
+        calendário, em vez de o código adivinhar.
+        """
+        if not self.data_pagamento:
+            return None
+        dia = self.data_pagamento
+        uteis = 0
+        while uteis < PRAZO_ENTREGA_DIAS_UTEIS:
+            dia += timedelta(days=1)
+            if dia.weekday() < 5:      # 0=segunda .. 4=sexta
+                uteis += 1
+        return dia
+
+    def atraso_de_entrega(self, hoje=None):
+        """None se não há o que medir; senão, os dias úteis de atraso.
+
+        Devolve 0 enquanto está no prazo, e o número de dias úteis
+        vencidos depois. Só faz sentido com status "pago" e sem entrega.
+        """
+        if self.status != "pago" or self.data_entrega:
+            return None
+        limite = self.prazo_de_entrega()
+        if not limite:
+            return None
+        hoje = hoje or date.today()
+        if hoje <= limite:
+            return 0
+        uteis = 0
+        dia = limite
+        while dia < hoje:
+            dia += timedelta(days=1)
+            if dia.weekday() < 5:
+                uteis += 1
+        return uteis
+
     def efetivada_em(self, hoje=None):
         """A venda já passou por pagamento + entrega + prazo de reembolso?
 
@@ -264,6 +318,9 @@ class Evento:
             "efetivada": self.efetivada_em(hoje),
             "fim_do_reembolso": (self.fim_do_reembolso.isoformat()
                                  if self.fim_do_reembolso else None),
+            "prazo_de_entrega": (self.prazo_de_entrega().isoformat()
+                                 if self.prazo_de_entrega() else None),
+            "atraso_entrega_dias_uteis": self.atraso_de_entrega(hoje),
             "incidencia": {
                 "frete_centavos": self.frete,
                 "imposto_centavos": self.imposto,
