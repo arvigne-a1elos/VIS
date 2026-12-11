@@ -112,13 +112,44 @@
     return bloco[arquetipo] || bloco.oferta;
   }
 
-  function arquétipoInicial() {
+  /* ---------- qual arquétipo vale nesta semana (rotação) ----------
+     Sem isto, a semana 2 entregava o MESMO arquivo da semana 1: o mapa
+     arquetipo_por_nicho é estático e "padrao" caía sempre em "oferta".
+     Cobrar por semana material que não muda é vender o mesmo produto
+     duas vezes.
+
+     A regra é a MESMA de vis_leve/rotacao.py — testes/teste_rotacao.py
+     compara as duas numa bateria de datas. Se mudar uma, mude a outra:
+       - semana começa na segunda (ISO 8601), como o prazo do contrato;
+       - conta-se desde uma segunda fixa (2024-01-01), não pelo número
+         ISO da semana, que volta a 1 em janeiro e quebraria a rotação;
+       - o degrau é (semanas % 5) e o nicho define o ponto de partida. */
+  var EPOCA_ROTACAO = Date.UTC(2024, 0, 1);   /* 2024-01-01, segunda-feira */
+  var DIA = 86400000;
+
+  function segundaDe(d) {
+    var dow = (d.getUTCDay() + 6) % 7;        /* 0 = segunda */
+    return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - dow * DIA;
+  }
+
+  function arquetipoDaSemana(recomendado, todos, d) {
+    var lista = (todos && todos.length) ? todos
+      : ["oferta", "prova", "urgencia", "beneficio", "autoridade"];
+    var base = lista.indexOf(recomendado);
+    if (base < 0) base = 0;
+    var semanas = Math.round((segundaDe(d || new Date()) - EPOCA_ROTACAO) / (7 * DIA));
+    var passo = ((semanas % lista.length) + lista.length) % lista.length;
+    return lista[(base + passo) % lista.length];
+  }
+
+  function arquétipoInicial(d) {
     /* DADOS só existe depois do fetch: chamar isto antes derrubava o
        script inteiro no load e o painel nunca aparecia. */
     if (!DADOS) return "oferta";
     var nicho = String(CFG.nicho || "").toLowerCase().trim();
     var mapa = DADOS.arquetipo_por_nicho || {};
-    return mapa[nicho] || mapa.padrao || "oferta";
+    return arquetipoDaSemana(mapa[nicho] || mapa.padrao || "oferta",
+                             DADOS.arquetipos, d);
   }
 
   /* Corta no limite do canal sem cortar palavra no meio.

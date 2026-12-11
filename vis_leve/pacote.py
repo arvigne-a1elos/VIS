@@ -95,16 +95,29 @@ def _cortar(texto, limite):
 
 
 def arquetipo_para(nicho):
-    """Gatilho que costuma funcionar primeiro naquele nicho."""
+    """Gatilho RECOMENDADO para o nicho — o ponto de partida da rotação.
+
+    Ele sozinho é estático: usado todo dia, entrega o mesmo material toda
+    semana. Quem escolhe o arquétipo do pacote é `arquetipo_da_semana`.
+    """
     return ARQUETIPO_POR_NICHO.get((nicho or "").lower().strip(),
                                    ARQUETIPO_POR_NICHO["padrao"])
 
 
 def montar(produto, nicho="padrao", lang="pt", arquetipo=None,
-           link="", marca=""):
-    """Devolve o pacote completo, canal por canal."""
+           link="", marca="", semana=None):
+    """Devolve o pacote completo, canal por canal.
+
+    Sem `arquetipo` explícito, o pacote é o DA SEMANA: a rotação de
+    `rotacao.py` parte do arquétipo recomendado do nicho e avança um
+    degrau por semana. Sem isso, a semana 2 saía idêntica à semana 1.
+    """
     p = (produto or "o produto").strip()
-    arq = (arquetipo or arquetipo_para(nicho)).lower()
+    if arquetipo:
+        arq = arquetipo.lower()
+    else:
+        from . import rotacao          # import tardio: rotacao importa este módulo
+        arq = rotacao.arquetipo_da_semana(nicho, semana)
     # textos por idioma (14), não tradução automática: CTA erra o tom
     m = textos.montar(arq, p, nicho, lang)
     titulo, descricao = m["titulo"], m["descricao"]
@@ -126,6 +139,10 @@ def montar(produto, nicho="padrao", lang="pt", arquetipo=None,
             "link": link,
         }
     pacote["idioma"] = lang
+    # a semana que produziu este material: o aderente precisa saber QUAL
+    # semana ele está pagando, senão a cobrança semanal não é auditável.
+    from . import rotacao as _rotacao
+    pacote["semana"] = _rotacao.chave_semana(semana)
     pacote["criativo"] = {
         "titulo": m["titulo"],
         "subtitulo": m["descricao"].split(".")[0] + ".",

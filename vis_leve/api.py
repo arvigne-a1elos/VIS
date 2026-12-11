@@ -46,6 +46,14 @@ def registrar(app, prefixo="/api/vis", produto_padrao=""):
         p = _pacote.montar(nome, nicho=nicho, lang=idioma,
                            arquetipo=(arquetipo or None),
                            link=link, marca="")
+        # A rotação tem de ser visível: o cliente mostra a semana e os
+        # cinco arquétipos seguintes, senão o aderente não tem como
+        # conferir que o material muda a cada semana que ele paga.
+        from . import rotacao as _rotacao
+        p["rotação"] = {
+            "semana": _rotacao.chave_semana(),
+            "proximas": _rotacao.plano_de_cinco_semanas(nicho),
+        }
         p["idioma"] = idioma
         from .ui import ui as _ui
         p["ui"] = _ui(idioma)
