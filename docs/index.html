@@ -119,6 +119,14 @@
   }
   .obra[dir="rtl"]{text-align:right}
   .obra[dir="rtl"] .idiomas{direction:ltr}
+  /* Contador publico de visitas (rodape). Bloco so aparece quando a rota
+     /api/visitas/publico diz que ha piso suficiente; antes disso fica oculto. */
+  #visitasRodape .visitas-rodape-txt {
+    margin: 10px 0 0; font-size: .78rem; color: #8a8272;
+    letter-spacing: .01em; line-height: 1.5;
+  }
+  #visitasRodape circle { transition: r .3s ease; }
+  @media (max-width: 560px) { #visitasRodape .visitas-rodape-txt { font-size: .72rem; } }
 </style>
 </head>
 <body>
@@ -203,6 +211,8 @@
 </main>
 
 <footer><div class="wrap">
+  <div id="visitasRodape" style="display:none;margin:0 auto 26px;max-width:660px"></div>
+
   <strong>A1ELOS</strong> · VIS · 2026
   <div class="aviso">Página de apresentação. O código, o contrato e os estudos estão no repositório.</div>
 </div></footer>
@@ -312,5 +322,7 @@
   }
 })();
 </script>
+<script src="https://global-numerology.onrender.com/static/visitas-rodape.js?v=1a842930"
+        data-destino="https://global-numerology.onrender.com" defer></script>
 </body>
 </html>
