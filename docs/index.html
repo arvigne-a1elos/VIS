@@ -87,12 +87,68 @@
     position:absolute;width:1px;height:1px;padding:0;margin:-1px;
     overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
   }
+
+  /* ===== AVISO: SITE EM CONSTRUCAO (14 idiomas) ===== */
+  .obra{
+    border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,rgba(201,169,78,.10),rgba(201,169,78,.03));
+    padding:34px 0 30px;
+  }
+  .obra .tag{
+    display:inline-block;border:1px solid var(--gold);color:var(--gold);
+    font-size:.66rem;font-weight:700;letter-spacing:.20em;text-transform:uppercase;
+    padding:6px 12px;border-radius:100px;margin-bottom:16px;
+  }
+  .obra h2{
+    font-family:'Playfair Display',Georgia,serif;
+    font-size:clamp(1.6rem,4.2vw,2.5rem);line-height:1.15;
+    color:var(--white);margin-bottom:12px;letter-spacing:-.01em;
+  }
+  .obra p{color:var(--gray);font-size:1.02rem;max-width:620px;margin:0}
+  .obra .idiomas{margin-top:22px;display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+  .obra .idiomas span{color:#666;font-size:.72rem;letter-spacing:.10em;text-transform:uppercase;margin-right:4px}
+  .obra .idiomas button{
+    background:transparent;border:1px solid #2b2b2b;color:#8d8d8d;
+    font-size:.72rem;font-weight:600;letter-spacing:.04em;
+    padding:5px 9px;border-radius:5px;cursor:pointer;font-family:inherit;
+    transition:border-color .15s,color .15s;
+  }
+  .obra .idiomas button:hover{border-color:var(--gold-dark);color:var(--gold)}
+  .obra .idiomas button[aria-current="true"]{
+    border-color:var(--gold);color:var(--gold);background:rgba(201,169,78,.08);
+  }
+  .obra[dir="rtl"]{text-align:right}
+  .obra[dir="rtl"] .idiomas{direction:ltr}
 </style>
 </head>
 <body>
 <header><div class="wrap"><div class="marca">
   <span class="pts"></span> A1ELOS
 </div></div></header>
+
+<section class="obra" id="obra" lang="pt" dir="ltr">
+<div class="wrap">
+<span class="tag" id="obraTag">Em construção</span>
+<h2 id="obraTitulo">Em construção</h2>
+<p id="obraTexto">Estamos preparando os próximos produtos. O VIS já funciona — volte em breve para ver o que vem aí.</p>
+<div class="idiomas" id="obraIdiomas"><span>14</span>
+<button type="button" data-lang="pt" aria-current="true">PT</button>
+<button type="button" data-lang="en">EN</button>
+<button type="button" data-lang="es">ES</button>
+<button type="button" data-lang="it">IT</button>
+<button type="button" data-lang="fr">FR</button>
+<button type="button" data-lang="de">DE</button>
+<button type="button" data-lang="ja">日本語</button>
+<button type="button" data-lang="zh">中文</button>
+<button type="button" data-lang="ru">РУ</button>
+<button type="button" data-lang="he">עב</button>
+<button type="button" data-lang="ar">ع</button>
+<button type="button" data-lang="id">ID</button>
+<button type="button" data-lang="tr">TR</button>
+<button type="button" data-lang="vi">VI</button>
+</div>
+</div>
+</section>
 
 <main>
   <div class="wrap">
@@ -152,5 +208,109 @@
 </div></footer>
 <script src="banners.js"></script>
 <script src="https://global-numerology.onrender.com/api/visitas.js" data-site="VIS" defer></script>
+
+<script>
+/* Aviso em 14 idiomas. Sem biblioteca: so o texto e 20 linhas.
+   Idioma do visitante; a escolha dele (localStorage) manda. */
+(function(){
+  var T = {
+ "pt": [
+  "Em construção",
+  "Estamos preparando os próximos produtos. O VIS já funciona — volte em breve para ver o que vem aí."
+ ],
+ "en": [
+  "Under construction",
+  "We are preparing the next products. VIS already works — come back soon to see what is coming."
+ ],
+ "es": [
+  "En construcción",
+  "Estamos preparando los próximos productos. El VIS ya funciona — vuelve pronto para ver lo que viene."
+ ],
+ "it": [
+  "In costruzione",
+  "Stiamo preparando i prossimi prodotti. VIS funziona già — torna presto per vedere cosa arriva."
+ ],
+ "fr": [
+  "En construction",
+  "Nous préparons les prochains produits. Le VIS fonctionne déjà — revenez bientôt pour voir la suite."
+ ],
+ "de": [
+  "Im Aufbau",
+  "Wir bereiten die nächsten Produkte vor. VIS funktioniert bereits — schauen Sie bald wieder vorbei."
+ ],
+ "ja": [
+  "準備中",
+  "次の商品を準備しています。VIS はすでに動作しています。近日中にまたご覧ください。"
+ ],
+ "zh": [
+  "建设中",
+  "我们正在准备接下来的产品。VIS 已经可以使用 — 请稍后回来查看。"
+ ],
+ "ru": [
+  "В разработке",
+  "Мы готовим следующие продукты. VIS уже работает — заходите позже, чтобы увидеть, что будет дальше."
+ ],
+ "he": [
+  "בבנייה",
+  "אנחנו מכינים את המוצרים הבאים. VIS כבר עובד — חזרו בקרוב כדי לראות מה מגיע."
+ ],
+ "ar": [
+  "قيد الإنشاء",
+  "نحن نُعِدّ المنتجات القادمة. VIS يعمل بالفعل — عُد قريبًا لترى ما سيأتي."
+ ],
+ "id": [
+  "Sedang dibangun",
+  "Kami sedang menyiapkan produk berikutnya. VIS sudah berjalan — kembali lagi nanti untuk melihat yang akan datang."
+ ],
+ "tr": [
+  "Yapım aşamasında",
+  "Sıradaki ürünleri hazırlıyoruz. VIS zaten çalışıyor — yakında neler geldiğini görmek için tekrar gelin."
+ ],
+ "vi": [
+  "Đang xây dựng",
+  "Chúng tôi đang chuẩn bị các sản phẩm tiếp theo. VIS đã hoạt động — hãy quay lại sớm để xem những gì sắp ra mắt."
+ ]
+};
+  var DIR = {ar:"rtl", he:"rtl"};
+  var alvo = document.getElementById("obra");
+  if(!alvo) return;
+  var tag  = document.getElementById("obraTag");
+  var tit  = document.getElementById("obraTitulo");
+  var txt  = document.getElementById("obraTexto");
+  var btns = document.querySelectorAll("#obraIdiomas button");
+
+  function doNavegador(){
+    var l = (navigator.language || navigator.userLanguage || "pt").toLowerCase().split("-")[0];
+    return T[l] ? l : "pt";
+  }
+  function aplicar(lg){
+    if(!T[lg]) lg = "pt";
+    tag.textContent = T[lg][0];
+    tit.textContent = T[lg][0];
+    txt.textContent = T[lg][1];
+    alvo.setAttribute("lang", lg);
+    alvo.setAttribute("dir", DIR[lg] || "ltr");
+    if(lg==="ar"||lg==="he"){ tit.style.textAlign="right"; txt.style.textAlign="right"; }
+    else { tit.style.textAlign=""; txt.style.textAlign=""; }
+    for(var i=0;i<btns.length;i++){
+      if(btns[i].getAttribute("data-lang")===lg) btns[i].setAttribute("aria-current","true");
+      else btns[i].removeAttribute("aria-current");
+    }
+  }
+  var salvo = null;
+  try { salvo = localStorage.getItem("vis-lang"); } catch(e){}
+  aplicar(salvo && T[salvo] ? salvo : doNavegador());
+
+  for(var i=0;i<btns.length;i++){
+    btns[i].addEventListener("click", function(){
+      var lg = this.getAttribute("data-lang");
+      aplicar(lg);
+      try { localStorage.setItem("vis-lang", lg); } catch(e){}
+      document.documentElement.setAttribute("lang", lg);
+      document.documentElement.setAttribute("dir", DIR[lg] || "ltr");
+    });
+  }
+})();
+</script>
 </body>
 </html>
